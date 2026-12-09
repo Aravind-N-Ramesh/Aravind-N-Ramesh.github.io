@@ -42,7 +42,7 @@ if (motionAllowed && 'IntersectionObserver' in window) {
 // V2.1: animation-only refinement. Existing HTML, copy, imagery and layouts are unchanged.
 // Each chapter is held for a short beat, then the next scene blends over it.
 // Scroll position controls *all* movement. There are no timed slide switches.
-const smallScreen = window.matchMedia('(max-width: 760px)');
+const smallScreen = window.matchMedia('(max-width: 1100px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const showcases = [
   { root: document.querySelector('.capability'), cards: [...document.querySelectorAll('.capability-screen')], art: '.capability-graphic', copy: '.capability-copy' },

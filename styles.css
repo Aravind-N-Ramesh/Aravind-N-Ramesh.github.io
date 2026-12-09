@@ -56,3 +56,126 @@
 @media(prefers-reduced-motion:reduce){.capability,.projects{height:auto}.capability-stage,.project-stage{position:static;height:auto;overflow:visible}.capability-screen,.project-screen{position:relative;min-height:75vh;opacity:1!important;transform:none!important}.capability-graphic .ring{animation:none}}
 /* Scroll controller owns visibility of the cards, not the old reveal observer. */
 .has-reveal .capability-copy,.has-reveal .capability-graphic,.has-reveal .project-copy{opacity:1;transform:none;transition:none}
+
+/* Responsive compatibility patch for approved V2.1. Desktop composition stays locked. */
+html{overflow-x:clip}body{min-width:0}img,svg{max-width:100%} .section-wrap,.hero-content,.project-copy,.thinking-copy{min-width:0}
+/* Use fluid type to prevent long headings from extending beyond their columns. */
+.hero h1,.intro h2,.capability-copy h3,.project-copy h2,.thinking h2,.journey h2,.contact h2{overflow-wrap:normal}
+@media (max-width:1100px){
+  /* Tablets must not inherit desktop pinned panels. Content may grow naturally. */
+  .site-header{height:72px;padding-inline:clamp(20px,4vw,42px)}
+  .site-nav{gap:clamp(10px,1.7vw,20px)}
+  .site-nav a{font-size:clamp(12px,1.32vw,15px)}
+  .brand{font-size:clamp(18px,2.1vw,23px)}
+  .section-wrap{width:calc(100% - clamp(36px,7vw,80px))}
+  .hero{min-height:680px;height:min(920px,100svh);max-height:none}
+  .hero-content{padding:110px clamp(24px,4vw,45px) 85px;justify-content:center}
+  .hero-portrait{width:66%;right:-10%;top:72px;opacity:.8}
+  .hero h1{font-size:clamp(45px,5.8vw,68px);max-width:68%}
+  .hero-name{font-size:clamp(33px,4vw,48px)}
+  .hero p{max-width:46%;font-size:clamp(16px,1.9vw,20px)}
+  .hero .eyebrow{max-width:65%}
+  .intro-layout{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:5%}
+  .intro h2{font-size:clamp(48px,6.2vw,75px)}
+  .capability,.projects{height:auto;position:relative}
+  .capability-stage,.project-stage{position:relative;height:auto;overflow:visible}
+  .capability-screen,.project-screen{position:relative;inset:auto;width:100%;height:auto;opacity:1!important;transform:none!important;pointer-events:auto!important;z-index:auto!important;will-change:auto}
+  .capability-screen{min-height:0;padding:clamp(70px,9vw,110px) 0}
+  .capability-layout{gap:5%;grid-template-columns:minmax(0,45%) minmax(0,55%)}
+  .capability-copy h3{font-size:clamp(41px,5.2vw,65px)}
+  .capability-graphic{height:310px}
+  .project-screen{min-height:0;padding:clamp(80px,9vw,110px) 0;display:grid;align-items:center}
+  .project-art{inset:0 0 0 34%;height:100%}
+  .project-copy{width:min(57%,580px)}
+  .project-copy h2{font-size:clamp(42px,5.1vw,62px)}
+  .project-copy p{font-size:clamp(17px,1.7vw,20px)}
+  .project-progress{top:0}
+  .affiliations img{max-width:clamp(100px,13vw,146px);max-height:45px}
+  .thinking{min-height:800px}
+  .thinking-copy{width:61%}
+  .thinking h2{font-size:clamp(45px,6vw,76px)}
+  .thinking-steps{font-size:12px;letter-spacing:1.5px}
+  .journey-layout{grid-template-columns:minmax(0,43%) minmax(0,57%);gap:3%}
+  .journey h2{font-size:clamp(52px,6.3vw,80px)}
+}
+/* Tablets in portrait and phones: narrative reading order, no overlapping layers. */
+@media(max-width:850px){
+  .site-header{height:66px;padding-inline:22px}
+  .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;margin-left:auto;padding:12px;background:none;border:0;cursor:pointer;color:inherit}
+  .menu-toggle span{width:24px;height:2px;background:currentColor;display:block}
+  .site-nav{display:none;position:absolute;top:66px;left:15px;right:15px;margin:0;padding:20px 24px;flex-direction:column;align-items:stretch;gap:0;background:#0b1725;box-shadow:0 15px 28px #0005;border:1px solid #ffffff2a;border-radius:14px;z-index:20}
+  .site-nav.open{display:flex}.site-nav a{font-size:16px;padding:13px 0}
+  .hero{height:auto;min-height:0;max-height:none;padding-top:0;display:flex;flex-direction:column}
+  .hero-portrait{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:clamp(290px,60vw,520px);flex:none;opacity:1;background-position:center bottom;background-size:contain;margin-top:55px}
+  .hero::after{content:'';position:absolute;z-index:2;top:clamp(240px,53vw,520px);left:0;right:0;height:125px;background:linear-gradient(transparent,#091521);pointer-events:none}
+  .hero-content{height:auto;padding:10px clamp(22px,5vw,52px) 96px;justify-content:flex-start;position:relative;z-index:3}
+  .hero .eyebrow{max-width:100%;font-size:clamp(10px,1.5vw,13px);letter-spacing:2px;margin-bottom:14px}
+  .hero-name{font-size:clamp(32px,5vw,44px);margin-bottom:14px}
+  .hero h1{max-width:100%;font-size:clamp(42px,7.8vw,66px);letter-spacing:-1.1px}
+  .hero p{max-width:620px;font-size:clamp(16px,2.6vw,20px);margin:20px 0 25px}
+  .hero-scroll{bottom:20px;white-space:nowrap}
+  .intro{padding:70px 0 65px}
+  .intro-layout{display:block;min-height:0}
+  .intro-side{display:block}.intro-illustration{display:none}
+  .intro .section-overline{margin-bottom:25px}
+  .intro h2{font-size:clamp(45px,8.1vw,72px)}
+  .intro-copy{font-size:clamp(17px,2.8vw,22px)}
+  .capability-screen{padding:62px 0;min-height:0}
+  .capability-layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .capability-copy{order:1}.capability-graphic{order:2;height:230px;margin-top:20px}
+  .capability-copy h3{font-size:clamp(39px,7.5vw,62px)}
+  .capability-copy p{font-size:clamp(17px,2.5vw,20px)}
+  .ring{width:215px;height:215px}.ring-b{width:145px;height:145px}
+  .project-screen{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-height:0;height:auto;padding:0 0 65px}
+  .project-art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;flex:none;overflow:hidden;opacity:1;order:0}
+  .project-art img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .project-screen::before,.project-screen:nth-child(2)::before,.project-screen:nth-child(3)::before{display:none}
+  .project-layout{width:calc(100% - clamp(36px,7vw,80px));order:1;margin-top:22px}
+  .project-copy{width:100%;max-width:680px}
+  .project-progress{top:0;right:0}
+  .affiliations{margin:15px 78px 20px 0;gap:9px;flex-wrap:wrap}
+  .affiliations img{max-height:33px;max-width:125px}
+  .project-tag{margin:25px 0 15px;font-size:11px}
+  .affiliations+.project-tag{margin-top:10px}
+  .project-copy h2{font-size:clamp(40px,7.2vw,60px);line-height:1.12}
+  .project-copy p{font-size:clamp(17px,2.5vw,20px)}
+  .thinking{min-height:0;display:flex;flex-direction:column;align-items:stretch}
+  .thinking-art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/10;order:0}
+  .thinking-art img{object-position:center 25%}
+  .thinking::after{display:none}
+  .thinking-layout{order:1;padding-block:42px 75px}
+  .thinking-copy{width:100%;max-width:720px}
+  .thinking h2{font-size:clamp(43px,8vw,69px)}
+  .thinking-copy>p{font-size:clamp(17px,2.5vw,20px)}
+  .thinking-steps{font-size:clamp(10px,1.8vw,14px);letter-spacing:1px;line-height:2;overflow-wrap:anywhere}
+  .thinking-steps span{padding:0 4px}
+  .thinking blockquote{font-size:clamp(23px,3.7vw,30px)}
+  .journey{padding:80px 0}
+  .journey-layout{grid-template-columns:1fr;gap:32px;margin-top:35px}
+  .journey h2{font-size:clamp(45px,8vw,72px)}
+  .award-photo{max-width:500px;width:100%;margin:auto}
+  .journey-items{width:100%}
+  .contact{padding:100px 0;min-height:0}
+}
+@media(max-width:480px){
+  .section-wrap,.project-layout{width:calc(100% - 38px)}
+  .hero-portrait{height:clamp(280px,82vw,400px)}
+  .hero::after{top:clamp(265px,86vw,420px);height:70px}
+  .hero-content{padding:0 21px 88px}
+  .hero h1{font-size:clamp(37px,10vw,48px)}
+  .hero-name{font-size:32px}
+  .hero-actions{gap:9px}.button{padding:12px 16px;font-size:14px;min-height:45px}
+  .intro h2{font-size:clamp(40px,10vw,52px)}
+  .project-art{aspect-ratio:4/3}
+  .project-copy h2{font-size:clamp(35px,9vw,48px)}
+  .affiliations img{max-width:94px;max-height:27px;padding:2px}
+  .thinking-art{aspect-ratio:4/3}
+  .thinking h2{font-size:clamp(40px,10vw,55px)}
+  .journey-items summary{padding-right:12px}
+  .journey-items strong{font-size:clamp(21px,6.3vw,27px)}
+  .journey-items details p{padding-left:8px}
+  .contact h2{font-size:clamp(42px,11vw,60px)}
+  .contact-links{gap:16px}
+  .project-dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 35px);overflow:auto}
+}
+@media (prefers-reduced-motion:reduce){.capability-screen,.project-screen{opacity:1!important;transform:none!important}}
