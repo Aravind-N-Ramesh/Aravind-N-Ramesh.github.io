@@ -179,3 +179,11 @@ html{overflow-x:clip}body{min-width:0}img,svg{max-width:100%} .section-wrap,.her
   .project-dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 35px);overflow:auto}
 }
 @media (prefers-reduced-motion:reduce){.capability-screen,.project-screen{opacity:1!important;transform:none!important}}
+
+/* V2.3: Desktop pinned-scene bug fix.
+   `overflow-x: hidden` on body creates a non-viewport scrolling ancestor
+   (computed overflow-y becomes auto), preventing the sticky stage from
+   tracking the actual page scroll. `clip` clips horizontal overflow without
+   creating a scroll container, so the sticky scenes remain pinned until the
+   next section arrives. No visual styling or mobile behaviour is changed. */
+html, body { overflow-x: clip; }
