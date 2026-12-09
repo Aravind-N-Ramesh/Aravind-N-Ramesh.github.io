@@ -44,6 +44,7 @@ if (motionAllowed && 'IntersectionObserver' in window) {
 // Scroll position controls *all* movement. There are no timed slide switches.
 const smallScreen = window.matchMedia('(max-width: 1100px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const shortViewport = window.matchMedia('(min-width: 1101px) and (max-height: 500px)');
 const showcases = [
   { root: document.querySelector('.capability'), cards: [...document.querySelectorAll('.capability-screen')], art: '.capability-graphic', copy: '.capability-copy' },
   { root: document.querySelector('.projects'), cards: [...document.querySelectorAll('.project-screen')], art: '.project-art', copy: '.project-copy' }
@@ -101,7 +102,7 @@ function pinStage(root) {
 }
 function renderChapters() {
   scheduled=false;
-  if(smallScreen.matches || reduceMotion.matches) { clearPinnedStyles(); resetChapters(); return; }
+  if(smallScreen.matches || reduceMotion.matches || shortViewport.matches) { clearPinnedStyles(); resetChapters(); return; }
   for (const {root,cards,art,copy} of showcases) {
     if (!root || !cards.length) continue;
     pinStage(root);
@@ -144,4 +145,5 @@ window.addEventListener('scroll',requestChapters,{passive:true});
 window.addEventListener('resize',requestChapters,{passive:true});
 smallScreen.addEventListener('change',requestChapters);
 reduceMotion.addEventListener('change',requestChapters);
+shortViewport.addEventListener('change',requestChapters);
 requestChapters();
