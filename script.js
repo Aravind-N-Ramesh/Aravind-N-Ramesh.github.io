@@ -64,11 +64,47 @@ function resetChapters() {
     }
   }
 }
+function clearPinnedStyles() {
+  for (const {root} of showcases) {
+    const stage=root?.querySelector('.capability-stage, .project-stage');
+    if (!stage) continue;
+    for (const property of ['position','top','bottom','left','right','width','height']) stage.style.removeProperty(property);
+  }
+}
+function pinStage(root) {
+  const stage=root.querySelector('.capability-stage, .project-stage');
+  if (!stage) return;
+  const rect=root.getBoundingClientRect();
+  const viewport=window.innerHeight;
+  // Keep the stage fixed only while the section has a viewport to display.
+  // Before and after this interval, anchor it to the corresponding boundary.
+  if (rect.top >= 0) {
+    stage.style.position='absolute';
+    stage.style.top='0px';
+    stage.style.bottom='auto';
+    stage.style.left='0px';
+    stage.style.width='100%';
+  } else if (rect.bottom <= viewport) {
+    stage.style.position='absolute';
+    stage.style.top='auto';
+    stage.style.bottom='0px';
+    stage.style.left='0px';
+    stage.style.width='100%';
+  } else {
+    stage.style.position='fixed';
+    stage.style.top='0px';
+    stage.style.bottom='auto';
+    stage.style.left=`${rect.left}px`;
+    stage.style.width=`${rect.width}px`;
+  }
+  stage.style.height='100svh';
+}
 function renderChapters() {
   scheduled=false;
-  if(smallScreen.matches || reduceMotion.matches) { resetChapters(); return; }
+  if(smallScreen.matches || reduceMotion.matches) { clearPinnedStyles(); resetChapters(); return; }
   for (const {root,cards,art,copy} of showcases) {
     if (!root || !cards.length) continue;
+    pinStage(root);
     const range=Math.max(1,root.offsetHeight-window.innerHeight);
     const progress=clamp(-root.getBoundingClientRect().top/range);
     const chapters=progress*(cards.length-1);
