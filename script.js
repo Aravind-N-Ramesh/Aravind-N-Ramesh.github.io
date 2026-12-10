@@ -45,6 +45,8 @@ if (motionAllowed && 'IntersectionObserver' in window) {
 const smallScreen = window.matchMedia('(max-width: 1100px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const shortViewport = window.matchMedia('(min-width: 1101px) and (max-height: 500px)');
+// Mobile pinning is enabled only when there is room to see both copy and artwork.
+const mobilePin = window.matchMedia('(max-width: 1100px) and (min-height: 680px)');
 const showcases = [
   { root: document.querySelector('.capability'), cards: [...document.querySelectorAll('.capability-screen')], art: '.capability-graphic', copy: '.capability-copy' },
   { root: document.querySelector('.projects'), cards: [...document.querySelectorAll('.project-screen')], art: '.project-art', copy: '.project-copy' }
@@ -55,6 +57,7 @@ let scheduled = false;
 function resetChapters() {
   for (const {cards,art,copy} of showcases) for (const card of cards) {
     card.style.removeProperty('opacity');
+    card.style.removeProperty('--mobile-scene-opacity');
     card.style.removeProperty('transform');
     card.style.removeProperty('z-index');
     card.style.removeProperty('pointer-events');
@@ -105,7 +108,44 @@ function renderChapters() {
   renderSignatureMotion();
   renderCapabilityMorph();
   renderMobileCapabilityMorph();
-  if(smallScreen.matches || reduceMotion.matches || shortViewport.matches) { clearPinnedStyles(); resetChapters(); return; }
+  if(reduceMotion.matches || shortViewport.matches) { clearPinnedStyles(); resetChapters(); return; }
+  if(smallScreen.matches && !mobilePin.matches) { clearPinnedStyles(); resetChapters(); return; }
+  // Phones/tablets pin only What I Do; project screens remain in natural flow.
+  if (mobilePin.matches) {
+    const capability=showcases[0];
+    pinStage(capability.root);
+    const range=Math.max(1,capability.root.offsetHeight-window.innerHeight);
+    const progress=clamp(-capability.root.getBoundingClientRect().top/range);
+    const chapters=progress*2;
+    const current=Math.min(2,Math.floor(chapters));
+    const fraction=chapters-current;
+    // Fade the headline out before the next begins, so mobile text never ghosts.
+    const fadeOut=current===2?0:smoothstep((fraction-.34)/.18);
+    const fadeIn=current===2?0:smoothstep((fraction-.49)/.19);
+    const blend=fadeIn;
+    capability.cards.forEach((card,i)=>{
+      const outgoing=i===current, incoming=i===current+1 && current<2;
+      const opacity=outgoing?(1-fadeOut):(incoming?fadeIn:0);
+      card.style.opacity=String(opacity);
+      card.style.setProperty('--mobile-scene-opacity',String(opacity));
+      card.style.zIndex=incoming?'2':outgoing?'1':'0';
+      card.style.transform='translate3d(0,0,0)';
+      card.style.pointerEvents=(incoming?blend>.5:outgoing?blend<=.5:false)?'auto':'none';
+      if(opacity<.01) card.setAttribute('aria-hidden','true');else card.removeAttribute('aria-hidden');
+    });
+    // Only capability uses the mobile pin. Keep the project showcase untouched.
+    const project=showcases[1];
+    if(project?.root){
+      const stage=project.root.querySelector('.project-stage');
+      if(stage)for(const property of ['position','top','bottom','left','right','width','height'])stage.style.removeProperty(property);
+      for(const card of project.cards){
+        card.style.removeProperty('opacity');
+    card.style.removeProperty('--mobile-scene-opacity');card.style.removeProperty('transform');
+        card.style.removeProperty('z-index');card.style.removeProperty('pointer-events');card.removeAttribute('aria-hidden');
+      }
+    }
+    return;
+  }
   for (const {root,cards,art,copy} of showcases) {
     if (!root || !cards.length) continue;
     pinStage(root);
@@ -122,6 +162,7 @@ function renderChapters() {
       const incoming=i===current+1 && current<cards.length-1;
       const opacity=outgoing?1:(incoming?blend:0);
       card.style.opacity=String(opacity);
+      card.style.setProperty('--mobile-scene-opacity',String(opacity));
       card.style.zIndex=incoming?'2':(outgoing?'1':'0');
       // Keep backgrounds anchored. Animate foreground elements separately.
       card.style.transform='translate3d(0,0,0)';
@@ -190,7 +231,7 @@ const morphPoses = [
 const lerp=(a,b,t)=>a+(b-a)*t;
 function renderCapabilityMorph() {
   if (!capabilityStage) return;
-  const disabled=smallScreen.matches || reduceMotion.matches || shortViewport.matches;
+  const disabled=(smallScreen.matches && !mobilePin.matches) || reduceMotion.matches || shortViewport.matches;
   morphShell.style.display=disabled?'none':'block';
   if(disabled) return;
   const original=document.querySelector('.capability-screen .capability-graphic');
@@ -251,7 +292,7 @@ const mobileMorphs = [...document.querySelectorAll('.capability-screen .capabili
   return {host,element,svg,links,nodes,lines,dots,rings:svg.querySelector('.morph-rings'),core:svg.querySelector('.morph-core'),index};
 });
 function renderMobileCapabilityMorph(){
-  const active=smallScreen.matches && !reduceMotion.matches;
+  const active=smallScreen.matches && !mobilePin.matches && !reduceMotion.matches;
   document.body.classList.toggle('mobile-morph-active',active);
   for(const item of mobileMorphs){
     if(!active) continue;
@@ -285,6 +326,7 @@ window.addEventListener('resize',requestChapters,{passive:true});
 smallScreen.addEventListener('change',requestChapters);
 reduceMotion.addEventListener('change',requestChapters);
 shortViewport.addEventListener('change',requestChapters);
+mobilePin.addEventListener('change',requestChapters);
 requestChapters();
 
 
