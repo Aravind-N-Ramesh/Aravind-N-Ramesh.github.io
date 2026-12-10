@@ -104,6 +104,7 @@ function renderChapters() {
   scheduled=false;
   renderSignatureMotion();
   renderCapabilityMorph();
+  renderMobileCapabilityMorph();
   if(smallScreen.matches || reduceMotion.matches || shortViewport.matches) { clearPinnedStyles(); resetChapters(); return; }
   for (const {root,cards,art,copy} of showcases) {
     if (!root || !cards.length) continue;
@@ -223,6 +224,59 @@ function renderCapabilityMorph() {
     line.setAttribute('x2',positions[b][0].toFixed(2));
     line.setAttribute('y2',positions[b][1].toFixed(2));
   });
+}
+
+
+// V2.8: adaptive mobile/tablet morph, contained in each existing graphic area.
+// There is no pinning, spacer, new chapter or altered responsive layout.
+// Reduced-motion viewers retain the exact original three illustrations.
+const mobileMorphs = [...document.querySelectorAll('.capability-screen .capability-graphic')].map((host,index) => {
+  const element=document.createElement('div');
+  element.className='mobile-capability-morph';
+  element.setAttribute('aria-hidden','true');
+  const svg=morphSvg.cloneNode(true);
+  const gradient=svg.querySelector('#capMorphGlow');
+  if (gradient) {
+    const id=`capMorphGlowMobile${index}`;
+    gradient.id=id;
+    const bg=svg.querySelector('circle[fill="url(#capMorphGlow)"]');
+    if(bg) bg.setAttribute('fill',`url(#${id})`);
+  }
+  element.appendChild(svg);
+  host.appendChild(element);
+  const links=svg.querySelector('.morph-links');
+  const nodes=svg.querySelector('.morph-nodes');
+  const lines=morphPairs.map(() => {const l=document.createElementNS(svgNS,'line');links.appendChild(l);return l;});
+  const dots=Array.from({length:8},(_,i)=>{const d=document.createElementNS(svgNS,'circle');d.setAttribute('r',i===0?'6':'5');nodes.appendChild(d);return d;});
+  return {host,element,svg,links,nodes,lines,dots,rings:svg.querySelector('.morph-rings'),core:svg.querySelector('.morph-core'),index};
+});
+function renderMobileCapabilityMorph(){
+  const active=smallScreen.matches && !reduceMotion.matches;
+  document.body.classList.toggle('mobile-morph-active',active);
+  for(const item of mobileMorphs){
+    if(!active) continue;
+    const card=item.host.closest('.capability-screen');
+    const rect=card.getBoundingClientRect();
+    const vh=Math.max(1,window.innerHeight);
+    // Progress is local to each existing card. No fixed positioning or scroll hijacking.
+    const local=clamp((vh*.78-rect.top)/(rect.height+vh*.35));
+    // Research evolves toward exploration; AI/ML connects points;
+    // engineering resolves into a clear, structured system.
+    const phase=item.index===0?.23*local:item.index===1?(0.55+0.65*local):(1.25+0.75*local);
+    const from=Math.min(1,Math.floor(phase));
+    const t=smoothstep(phase-from);
+    const positions=morphPoses[from].map((xy,i)=>[lerp(xy[0],morphPoses[from+1][i][0],t),lerp(xy[1],morphPoses[from+1][i][1],t)]);
+    const fade=smoothstep((phase-.08)/.75);
+    item.rings.style.opacity=(1-fade).toFixed(3);
+    item.core.style.opacity=(1-fade).toFixed(3);
+    const visibility=smoothstep(phase/.65);
+    item.links.style.opacity=(.65*visibility).toFixed(3);
+    item.nodes.style.opacity=visibility.toFixed(3);
+    item.dots.forEach((dot,i)=>{dot.setAttribute('cx',positions[i][0].toFixed(2));dot.setAttribute('cy',positions[i][1].toFixed(2));});
+    item.lines.forEach((line,i)=>{const [a,b]=morphPairs[i];line.setAttribute('x1',positions[a][0].toFixed(2));line.setAttribute('y1',positions[a][1].toFixed(2));line.setAttribute('x2',positions[b][0].toFixed(2));line.setAttribute('y2',positions[b][1].toFixed(2));});
+    // Very small breathing/settling motion, tied to the same scroll position.
+    item.svg.style.transform=`translate3d(0,${(5-10*local).toFixed(2)}px,0)`;
+  }
 }
 
 function requestChapters(){if(!scheduled){scheduled=true;requestAnimationFrame(renderChapters);}}
