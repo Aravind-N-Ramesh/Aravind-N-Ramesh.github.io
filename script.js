@@ -102,6 +102,8 @@ function pinStage(root) {
 }
 function renderChapters() {
   scheduled=false;
+  renderSignatureMotion();
+  renderCapabilityMorph();
   if(smallScreen.matches || reduceMotion.matches || shortViewport.matches) { clearPinnedStyles(); resetChapters(); return; }
   for (const {root,cards,art,copy} of showcases) {
     if (!root || !cards.length) continue;
@@ -140,10 +142,175 @@ function renderChapters() {
     });
   }
 }
+
+// V2.7: one continuous, scroll-driven illustration for What I Do.
+// Uses the existing pinned scene and its existing scroll range.
+// Copy, artwork, page structure and chapter timing remain unchanged.
+const capabilityStage = document.querySelector('.capability-stage');
+const morphShell = document.createElement('div');
+morphShell.className = 'capability-morph';
+morphShell.setAttribute('aria-hidden', 'true');
+morphShell.innerHTML = `<svg viewBox="0 0 400 320" role="presentation" focusable="false">
+  <defs><radialGradient id="capMorphGlow"><stop offset="0%" stop-color="#8ecac1" stop-opacity=".22"/><stop offset="100%" stop-color="#8ecac1" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="160" r="146" fill="url(#capMorphGlow)"/>
+  <g class="morph-rings" fill="none" stroke="#207F80" stroke-width="2">
+    <circle cx="200" cy="160" r="82"/><circle cx="200" cy="160" r="54"/><circle cx="200" cy="160" r="28"/>
+  </g>
+  <g class="morph-links" fill="none" stroke="#207F80" stroke-width="1.9" stroke-linecap="round"></g>
+  <g class="morph-nodes" fill="#207F80"></g>
+  <g class="morph-core"><circle cx="200" cy="160" r="8" fill="#207F80"/></g>
+</svg>`;
+if (capabilityStage) capabilityStage.appendChild(morphShell);
+const morphSvg = morphShell.querySelector('svg');
+const morphLinkGroup = morphShell.querySelector('.morph-links');
+const morphNodeGroup = morphShell.querySelector('.morph-nodes');
+const morphRings = morphShell.querySelector('.morph-rings');
+const morphCore = morphShell.querySelector('.morph-core');
+const svgNS = 'http://www.w3.org/2000/svg';
+const morphPairs = [[0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[5,6],[6,7],[1,4],[2,6],[0,7]];
+const morphLines = morphPairs.map(() => {
+  const line=document.createElementNS(svgNS,'line');
+  morphLinkGroup.appendChild(line);
+  return line;
+});
+const morphDots = Array.from({length:8},(_,i)=>{
+  const dot=document.createElementNS(svgNS,'circle');
+  dot.setAttribute('r', i===0?'6':'5');
+  morphNodeGroup.appendChild(dot);
+  return dot;
+});
+// First pose is a point of inquiry; second is a connected neural/data graph;
+// third settles the same vertices into an orderly, engineered system.
+const morphPoses = [
+  [[200,160],[200,160],[200,160],[200,160],[200,160],[200,160],[200,160],[200,160]],
+  [[82,158],[139,76],[224,102],[287,57],[122,248],[219,225],[310,240],[325,151]],
+  [[110,91],[200,91],[290,91],[110,161],[200,161],[290,161],[110,231],[290,231]]
+];
+const lerp=(a,b,t)=>a+(b-a)*t;
+function renderCapabilityMorph() {
+  if (!capabilityStage) return;
+  const disabled=smallScreen.matches || reduceMotion.matches || shortViewport.matches;
+  morphShell.style.display=disabled?'none':'block';
+  if(disabled) return;
+  const original=document.querySelector('.capability-screen .capability-graphic');
+  if(original) {
+    const art=original.getBoundingClientRect();
+    const stageRect=capabilityStage.getBoundingClientRect();
+    morphShell.style.left=(art.left-stageRect.left)+'px';
+    morphShell.style.top=(art.top-stageRect.top)+'px';
+    morphShell.style.width=art.width+'px';
+    morphShell.style.height=art.height+'px';
+  }
+  const root=document.querySelector('.capability');
+  const range=Math.max(1,root.offsetHeight-window.innerHeight);
+  const progress=clamp(-root.getBoundingClientRect().top/range);
+  const phase=progress*2;
+  const from=Math.min(1,Math.floor(phase));
+  const t=smoothstep(phase-from);
+  const positions=morphPoses[from].map((xy,i)=>[lerp(xy[0],morphPoses[from+1][i][0],t),lerp(xy[1],morphPoses[from+1][i][1],t)]);
+  // Rings dissolve into dots instead of one illustration simply disappearing.
+  const fade=smoothstep((phase-.08)/.75);
+  morphRings.style.opacity=(1-fade).toFixed(3);
+  morphCore.style.opacity=(1-fade).toFixed(3);
+  const visibility=smoothstep(phase/.65);
+  morphLinkGroup.style.opacity=(.65*visibility).toFixed(3);
+  morphNodeGroup.style.opacity=visibility.toFixed(3);
+  morphDots.forEach((dot,i)=>{dot.setAttribute('cx',positions[i][0].toFixed(2));dot.setAttribute('cy',positions[i][1].toFixed(2));});
+  morphLines.forEach((line,i)=>{
+    const [a,b]=morphPairs[i];
+    line.setAttribute('x1',positions[a][0].toFixed(2));
+    line.setAttribute('y1',positions[a][1].toFixed(2));
+    line.setAttribute('x2',positions[b][0].toFixed(2));
+    line.setAttribute('y2',positions[b][1].toFixed(2));
+  });
+}
+
 function requestChapters(){if(!scheduled){scheduled=true;requestAnimationFrame(renderChapters);}}
 window.addEventListener('scroll',requestChapters,{passive:true});
 window.addEventListener('resize',requestChapters,{passive:true});
 smallScreen.addEventListener('change',requestChapters);
 reduceMotion.addEventListener('change',requestChapters);
 shortViewport.addEventListener('change',requestChapters);
+requestChapters();
+
+
+// V2.6: signature motion, using ONLY the existing sections and scroll range.
+// No additional spacers, pinned panels, or layout dimensions are introduced.
+const heroSection = document.querySelector('.hero');
+const heroInner = document.querySelector('.hero-content');
+const heroPortrait = document.querySelector('.hero-portrait');
+const heroAmbient = document.querySelector('.hero-ambient-one');
+const introSection = document.querySelector('.intro');
+const contactSection = document.querySelector('.contact');
+const contactGlow = document.querySelector('.contact-glow');
+const firstProject = document.querySelector('#e2crop');
+const greenhouseArt = firstProject?.querySelector('.project-art-greenhouse');
+const signatureScan = document.createElement('div');
+signatureScan.className = 'signature-leaf-scan';
+signatureScan.setAttribute('aria-hidden','true');
+signatureScan.innerHTML = '<span class="signature-scan-beam"></span><span class="signature-scan-halo"></span>';
+if (greenhouseArt) greenhouseArt.append(signatureScan);
+
+const motionMobile = window.matchMedia('(max-width: 1100px)');
+const shortMotionScreen = window.matchMedia('(max-height: 500px)');
+function clearSignatureMotion() {
+  for (const el of [heroInner,heroPortrait,heroAmbient,signatureScan,contactGlow]) {
+    if (el) { el.style.removeProperty('transform'); el.style.removeProperty('opacity'); }
+  }
+  if (heroSection) heroSection.style.removeProperty('--signature-glow');
+  if (introSection) introSection.style.removeProperty('--intro-reveal');
+  if (contactSection) contactSection.style.removeProperty('--closing-progress');
+  if (signatureScan) signatureScan.style.removeProperty('--scan-progress');
+}
+function renderSignatureMotion() {
+  if (!heroSection || !introSection || !contactSection) return;
+  if (reduceMotion.matches) { clearSignatureMotion(); return; }
+  const vh=Math.max(1, window.innerHeight);
+  const heroRect=heroSection.getBoundingClientRect();
+  // Begin early enough for a clear, gradual transform while the homepage is still on screen.
+  const heroProgress=smoothstep((vh*.95-heroRect.bottom)/(vh*.95));
+  if (heroInner) {
+    heroInner.style.transform=`translate3d(0,${(-52*heroProgress).toFixed(2)}px,0) scale(${(1-.055*heroProgress).toFixed(4)})`;
+    heroInner.style.opacity=(1-.27*heroProgress).toFixed(3);
+  }
+  if (heroPortrait) {
+    heroPortrait.style.transform=`translate3d(0,${(38*heroProgress).toFixed(2)}px,0) scale(${(1-.055*heroProgress).toFixed(4)})`;
+  }
+  if (heroAmbient) heroAmbient.style.opacity=(.75+.25*heroProgress).toFixed(3);
+  heroSection.style.setProperty('--signature-glow',heroProgress.toFixed(4));
+  const introRect=introSection.getBoundingClientRect();
+  const introReveal=smoothstep((vh-introRect.top)/(vh*.85));
+  introSection.style.setProperty('--intro-reveal',introReveal.toFixed(4));
+
+  // A visible but illustrative scanning beam in the existing greenhouse artwork.
+  if (firstProject && signatureScan) {
+    const root=document.querySelector('.projects');
+    const rootRect=root.getBoundingClientRect();
+    const range=Math.max(1,root.offsetHeight-vh);
+    const progress=clamp(-rootRect.top/range);
+    const isNarrow=motionMobile.matches || shortMotionScreen.matches;
+    if (isNarrow) {
+      signatureScan.style.opacity='0';
+    } else {
+      // The first project takes the first half of the pinned chapter progression.
+      const scanPhase=clamp((progress-.02)/.34);
+      const visible=smoothstep(progress/.07) * (1-smoothstep((progress-.36)/.10));
+      signatureScan.style.opacity=(.92*visible).toFixed(3);
+      signatureScan.style.setProperty('--scan-progress',scanPhase.toFixed(4));
+      const beam=signatureScan.querySelector('.signature-scan-beam');
+      if (beam) beam.style.left=`${(24+47*scanPhase).toFixed(2)}%`;
+    }
+  }
+
+  // Contact appears as the dark, cinematic closing rather than a static new panel.
+  const contactRect=contactSection.getBoundingClientRect();
+  const closing=smoothstep((vh-contactRect.top)/(vh*.9));
+  contactSection.style.setProperty('--closing-progress',closing.toFixed(4));
+  if (contactGlow) {
+    contactGlow.style.opacity=(.28+.72*closing).toFixed(3);
+    contactGlow.style.transform=`translate3d(0,${(65-65*closing).toFixed(2)}px,0) scale(${(.74+.32*closing).toFixed(4)})`;
+  }
+}
+motionMobile.addEventListener('change',requestChapters);
+shortMotionScreen.addEventListener('change',requestChapters);
 requestChapters();

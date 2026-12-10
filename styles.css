@@ -223,3 +223,44 @@ html, body { overflow-x: clip; }
   .capability-screen { padding:50px 0; }
   .project-screen { padding:45px 0;min-height:520px; }
 }
+
+
+/* V2.6 motion-only enhancement. Existing layout and pinned scroll mechanism locked. */
+.hero-content,.hero-portrait,.hero-ambient-one { will-change:transform; transform-origin:center center; }
+.hero::before { content:""; position:absolute; z-index:2; pointer-events:none; left:25%; right:0; bottom:-23%; height:55%; border-radius:50%; background:radial-gradient(ellipse at 53% 60%,rgba(77,218,197,.12),transparent 66%); opacity:var(--signature-glow,0); }
+/* The intro's existing cream background remains unchanged. */
+.intro-illustration { transform-origin:center; }
+.signature-leaf-scan { position:absolute; z-index:3; pointer-events:none; inset:0; opacity:0; overflow:hidden; }
+.signature-scan-beam { position:absolute; top:12%; bottom:12%; left:calc(17% + var(--scan-progress,0) * 41%); width:2px; background:linear-gradient(transparent,rgba(209,255,237,.88),transparent); box-shadow:0 0 22px rgba(109,239,211,.7); transform:translateX(-50%); }
+.signature-scan-halo { position:absolute; left:37%; top:25%; width:38%; height:51%; border:1px solid rgba(236,255,245,.58); border-radius:48%; box-shadow:0 0 28px rgba(85,208,170,.15); background:radial-gradient(ellipse,rgba(185,255,215,.08),transparent 70%); transform:scale(calc(.98 + var(--scan-progress,0) * .04)); }
+.contact-glow { will-change:transform; }
+/* No extra content, section height, pinning or typography changes. */
+@media(max-width:1100px) {
+  .hero-content,.hero-portrait { will-change:auto; }
+  .signature-leaf-scan { opacity:0!important; } /* avoid misleading overlays on cropped narrow-screen artwork */
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-content,.hero-portrait,.hero-ambient-one,.contact-glow { transform:none!important; }
+  .hero::before,.signature-leaf-scan { display:none!important; }
+}
+
+/* V2.6.1 visible signature motion; no changes to layout geometry or scroll sections. */
+.hero::before {background:radial-gradient(ellipse at 53% 60%,rgba(77,218,197,.28),transparent 68%);}
+.signature-leaf-scan {mix-blend-mode:screen;}
+.signature-scan-beam {width:4px; background:linear-gradient(transparent,rgba(240,255,247,.98) 25%,rgba(134,255,218,.98) 60%,transparent);box-shadow:0 0 18px 7px rgba(109,239,211,.46),0 0 55px 18px rgba(109,239,211,.23);}
+.signature-scan-halo {border:2px solid rgba(244,255,247,.9); box-shadow:0 0 30px rgba(85,208,170,.30);}
+.contact::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:calc(1 - var(--closing-progress,0));background:linear-gradient(120deg,#F6F4EF 0%,#b4ceca 100%);}
+@media(max-width:1100px){.contact::before{display:none}}
+@media(prefers-reduced-motion:reduce){.contact::before{display:none!important}}
+
+/* V2.7: use the approved left-side graphic area for a continuous scroll morph. */
+.capability-morph{position:absolute;z-index:4;pointer-events:none;display:none;overflow:visible;contain:paint;}
+.capability-morph svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 15px rgba(32,127,128,.09));}
+@media(min-width:1101px) and (min-height:501px) and (prefers-reduced-motion:no-preference){
+  .capability-stage .capability-graphic{visibility:hidden;}
+  .capability-stage .capability-morph{display:block;}
+}
+@media(max-width:1100px),(max-height:500px),(prefers-reduced-motion:reduce){
+  .capability-morph{display:none!important;}
+  .capability-stage .capability-graphic{visibility:visible!important;}
+}
