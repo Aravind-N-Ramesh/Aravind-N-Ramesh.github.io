@@ -24,11 +24,6 @@ document.querySelectorAll('.detail-trigger').forEach(button => button.addEventLi
 }));
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', ev => { if (ev.target === dialog) dialog.close(); });
-// Non-GitHub contact links remain placeholders until verified.
-document.querySelectorAll('[data-needs-link]').forEach(link => link.addEventListener('click', ev => {
-  ev.preventDefault();
-  alert('This link will be connected when the verified profile details are added.');
-}));
 const motionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motionAllowed && 'IntersectionObserver' in window) {
   document.body.classList.add('has-reveal');
