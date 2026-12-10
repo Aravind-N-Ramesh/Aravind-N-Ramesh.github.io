@@ -1,57 +1,309 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#091321" name="theme-color"/>
-<meta content="Aravind N R. Researcher, engineer and problem solver exploring AI/ML, human-centred systems and practical engineering." name="description"/>
-<title>Aravind N R | Researcher · Engineer · Problem Solver</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=2.9.1" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aravind N Ramesh Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio for a PhD researcher in human-centred AI and computer vision, styled like a product launch page where scrolling drives the story. A portrait hero, an about paragraph that lights up word by word, counting stats, a pinned approach section, a sideways-scrolling project gallery, a career and education timeline, certifications and mentoring, and a contact section.">
+<meta name="description" content="Aravind N Ramesh is a fully funded PhD researcher at RMIT University working on human-centred AI and computer vision, with a background in data science, software and cloud engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, quiet, product-launch; Aravind is the product.
+   IDEA: a product launch page; scrolling is the presentation clicker.
+   PICTURE: the portrait, which grows and travels as the story starts.
+   COLOUR and TYPE: near-black / white fields, one teal accent taken from the portrait's glow; Inter Tight display, Inter text.
+   LAYOUT: full-bleed scenes, each pinned while its animation plays. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#000);--bg2:light-dark(#f0f2f3,#0b1012);--ink:light-dark(#1d1d1f,#f5f5f7);--dim:light-dark(#62666b,#8b9196);--line:light-dark(#d9dcde,#24292c);--acc:light-dark(#0b7a73,#2ec4b6);--on:light-dark(#fff,#03201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.02em}
+h2.big{font-size:clamp(32px,4.5vw,52px)}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.scene{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:500;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" id="top">
-<a aria-label="Aravind N R, homepage" class="brand" href="#home">Aravind <span>N R</span></a>
-<button aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span></button>
-<nav aria-label="Main navigation" class="site-nav" id="site-nav">
-<a href="#about">About</a><a href="#projects">Projects</a><a href="#thinking">How I Think</a><a href="#journey">Experience</a><a href="#contact">Contact</a>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;height:52px;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:100%}
+.logo{font:700 18px "Inter Tight",sans-serif;color:var(--ink);margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:22px;font-size:13px}.links a{color:var(--dim)}.links a:hover{color:var(--ink)}
+nav .btn{min-height:34px;padding:0 16px;font-size:13px}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:0;transform:scaleX(0)}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:420px){nav .btn:not(.p){display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Aravind N Ramesh</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#approach">Approach</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#credentials">Credentials</a>
+    </div>
+    <a class="btn" href="https://github.com/Aravind-N-Ramesh" rel="noopener">GitHub</a>
+    <a class="btn p" href="#contact">Contact</a>
+  </div>
+  <div class="bar" id="bar"></div>
 </nav>
 
-</header>
-<main id="main">
-<section aria-labelledby="hero-title" class="hero" id="home">
-<div class="hero-ambient hero-ambient-one"></div><div class="hero-ambient hero-ambient-two"></div>
-<div aria-label="Aravind in a grey blazer with subtle teal cinematic lighting" class="hero-portrait" role="img"></div>
-<div class="hero-content">
-<div class="eyebrow"><span class="eyebrow-rule"></span>Researcher <span class="sep">·</span> Engineer <span class="sep">·</span> Problem Solver</div>
-<h1 id="hero-title"><span class="hero-name">Aravind N R</span><span>Turning complex<br/>problems into<br/><em>intelligent solutions.</em></span></h1>
-<p>I build human-centred AI, data-driven systems, and thoughtful digital experiences.</p>
-<div class="hero-actions"><a class="button button-primary" href="#projects">Explore Work <span aria-hidden="true">→</span></a><a class="button button-outline" href="https://github.com/Aravind-N-Ramesh" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="21" viewbox="0 0 24 24" width="21"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.05c-3.1.67-3.75-1.32-3.75-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.61 3.22 1.87.1-.73.39-1.23.71-1.51-2.47-.28-5.07-1.24-5.07-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.09 5.51.4.35.76 1.04.76 2.1v3.12c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"></path></svg> GitHub</a></div>
-</div>
-<a class="hero-scroll" href="#about"><span>Scroll to explore</span><span class="scroll-line"></span></a>
+<style>
+#top{height:230vh}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center;width:100%}
+.tag{color:var(--acc);font-weight:500;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,5.6vw,80px);font-weight:800}
+.hero p{color:var(--dim);font-size:clamp(17px,1.5vw,21px);max-width:32em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pills span{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.photo{position:relative;margin:0;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#061420;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);will-change:transform;width:100%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.after{position:absolute;left:0;right:0;bottom:8vh;text-align:center;opacity:0;font:600 clamp(22px,3vw,34px) "Inter Tight",sans-serif;pointer-events:none}
+@media(max-width:800px){#top{height:auto}#top .stick{position:relative;height:auto;padding:100px 0 60px}.hero{grid-template-columns:1fr}.photo{max-width:380px}.after{display:none}}
+</style>
+<section id="top" class="scene">
+  <div class="stick">
+    <div class="wrap hero">
+      <div id="heroText">
+        <div class="tag">PhD Researcher · RMIT University · Human-Centred AI</div>
+        <h1>Connecting technology to the people who need it.</h1>
+        <p>I work at the intersection of research, AI/ML and software engineering. From exploring computer vision for early plant disease detection to building AI systems that support human decision-making, I aim to create solutions that are reliable, scalable and easy to understand.</p>
+        <div class="cta"><a class="btn p" href="#work">See my work</a><a class="btn" href="#about">Who I am</a></div>
+        <div class="pills"><span>Melbourne, Australia</span><span>Computer vision</span><span>Explainable AI</span><span>Cloud engineering</span></div>
+      </div>
+      <figure class="photo" id="photo"><img src="aravind-pro.jpg" alt="Portrait of Aravind N Ramesh" width="900" height="1599"></figure>
+    </div>
+    <div class="after" id="after">Hi, I'm Aravind. Here's the story ↓</div>
+  </div>
 </section>
-<section aria-labelledby="about-title" class="intro reveal-section" id="about">
-<div class="section-wrap intro-layout"><div class="intro-side"><div class="section-overline">01 / WHAT I DO</div><div aria-hidden="true" class="intro-illustration"><svg fill="none" role="presentation" viewbox="0 0 280 230"><circle cx="112" cy="116" r="79" stroke="#BBD5CC" stroke-width="1.6"></circle><circle cx="112" cy="116" r="51" stroke="#7DAFA7" stroke-width="1.8"></circle><circle cx="112" cy="116" fill="#207F80" r="13"></circle><path d="M175 67C208 54 221 43 256 35M183 138C224 137 231 155 265 163M112 195C119 213 147 223 178 224" stroke="#7DAFA7" stroke-linecap="round" stroke-width="1.8"></path><circle cx="256" cy="35" fill="#207F80" r="5"></circle><circle cx="265" cy="163" fill="#207F80" r="5"></circle><circle cx="178" cy="224" fill="#207F80" r="5"></circle></svg></div></div><div><h2 id="about-title">Complex problems.<br/><em>Clear solutions.</em></h2><p class="intro-copy">I'm curious about difficult problems, how technology can help solve them, and how to make the results understandable to the people who need them.</p></div></div>
+
+<style>
+#about{height:260vh;background:var(--bg)}
+.about{display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:center;width:100%}
+.reveal{font:700 clamp(24px,3.2vw,46px)/1.16 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0}
+.reveal span{opacity:.15;transition:opacity .15s}
+.kicker{color:var(--dim);font-size:15px;margin-bottom:22px}
+.casual{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);opacity:0;transform:translateY(60px) scale(.94);will-change:transform}
+.casual img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.casual figcaption{position:absolute;left:14px;bottom:14px;font-size:13px;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
+@media(max-width:800px){#about{height:auto}#about .stick{position:relative;height:auto;padding:90px 0}.about{grid-template-columns:1fr}.casual{opacity:1;transform:none;max-width:380px}}
+</style>
+<section id="about" class="scene">
+  <div class="stick"><div class="wrap about">
+    <div><div class="kicker">About me</div>
+    <p class="reveal" id="reveal">I enjoy the hard problems: the ones where the technology is complex, but the people relying on it simply need it to work. What drives me is making sophisticated systems make sense to them, so good research becomes something people actually use.</p></div>
+    <figure class="casual" id="casual"><img src="aravind-casual.jpg" alt="Aravind smiling, sitting cross-legged outdoors" width="900" height="804" loading="lazy"><figcaption>Off the clock</figcaption></figure>
+  </div></div>
 </section>
-<section aria-labelledby="capabilities-title" class="capability"><h2 class="sr-only" id="capabilities-title">Research, AI and engineering</h2>
 
+<style>
+#impact{background:var(--bg2);padding:clamp(80px,12vw,160px) 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:60px}
+.stat b{display:block;font:800 clamp(52px,7vw,100px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.stat b i{font-style:normal;color:var(--acc)}
+.stat>span{display:block;color:var(--dim);margin-top:10px;max-width:22em}
+.fade{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.fade.in{opacity:1;transform:none}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+</style>
+<section id="impact">
+  <div class="wrap">
+    <h2 class="big fade">Before research, I kept enterprise systems running at scale.</h2>
+    <div class="stats">
+      <div class="stat fade"><b><span data-n="4">0</span><i>+ yrs</i></b><span>of professional IT and infrastructure engineering</span></div>
+      <div class="stat fade"><b><span data-n="1000">0</span><i>+</i></b><span>undocumented virtual machines remediated, leading a team of four</span></div>
+      <div class="stat fade"><b><span data-n="850">0</span><i>+</i></b><span>live VMware vMotion migrations across an estate of 65,000+ VMs</span></div>
+    </div>
+  </div>
+</section>
 
+<style>
+#approach{height:320vh}
+.ap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;width:100%}
+.ap .steps{position:relative;min-height:340px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+.step .n{font:800 clamp(80px,10vw,140px)/1 "Inter Tight",sans-serif;color:var(--acc)}
+.step h3{font-size:clamp(26px,3vw,36px);margin:10px 0 12px}
+.step p{color:var(--dim);max-width:30em;margin:0}
+.dots{display:flex;gap:8px;margin-top:28px}.dots i{width:28px;height:4px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--acc)}
+@media(max-width:800px){#approach{height:auto}#approach .stick{position:relative;height:auto;padding:100px 0}.ap{grid-template-columns:1fr}.ap .steps{min-height:0}.step{position:relative;opacity:1;transform:none;margin-bottom:40px}.dots{display:none}}
+</style>
+<section id="approach" class="scene">
+  <div class="stick"><div class="wrap ap">
+    <div><h2 class="big">How I think.</h2><p style="color:var(--dim);margin-top:16px;max-width:26em">The same three ideas run through my research, my projects and my years in industry.</p><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
+    <div class="steps">
+      <div class="step on"><div class="n">1</div><h3>Start with the people.</h3><p>Who will use this, and what do they need to understand? Good AI begins with the farmer, the student or the decision-maker, not with the model.</p></div>
+      <div class="step"><div class="n">2</div><h3>Make it explainable.</h3><p>Show the trade-offs, cite the sources, let experts guide what the model looks at. People should be able to trust a result because they can see why.</p></div>
+      <div class="step"><div class="n">3</div><h3>Engineer it to last.</h3><p>Years of running enterprise infrastructure taught me that a clever idea only matters if it is reliable, scalable and works outside the lab.</p></div>
+    </div>
+  </div></div>
+</section>
 
-<div class="capability-stage"><article class="capability-screen"><div class="section-wrap capability-layout"><div aria-hidden="true" class="capability-graphic research-graphic"><span class="ring ring-a"></span><span class="ring ring-b"></span><span class="ring-dot"></span></div><div class="capability-copy"><span class="micro-label">01 / Research &amp; problem solving</span><h3>See the whole picture.</h3><p>Before solving a problem, I want to understand its breadth, depth and what it really requires.</p></div></div></article><article class="capability-screen"><div class="section-wrap capability-layout"><div aria-hidden="true" class="capability-graphic network-graphic"><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span><svg viewbox="0 0 400 300"><path d="M80 165L166 75L292 105L330 230L188 230L80 165L292 105L188 230L166 75"></path></svg></div><div class="capability-copy"><span class="micro-label">02 / AI/ML &amp; data intelligence</span><h3>Discover what the data tells us.</h3><p>I explore how AI/ML can help reveal patterns, support decisions and make information useful.</p></div></div></article><article class="capability-screen engineering-screen"><div class="section-wrap capability-layout"><div aria-hidden="true" class="capability-graphic layers-graphic"><span></span><span></span><span></span></div><div class="capability-copy"><span class="micro-label">03 / Software &amp; systems engineering</span><h3>Build something that works.</h3><p>Then I look for a practical way forward, considering reliability, time and resources.</p></div></div></article></div></section>
-<section aria-label="Selected work" class="projects" id="projects">
+<style>
+#work{background:var(--bg2)}
+#work .stick{flex-direction:column;align-items:stretch;justify-content:center;gap:32px}
+.track{display:flex;gap:24px;padding:0 max(5vw,20px);will-change:transform;width:max-content}
+.card{width:min(440px,80vw);min-height:min(560px,72vh);border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.6))}
+.card>*{position:relative}
+.card small{opacity:.85;font-size:13px}
+.card h3{font-size:clamp(24px,2.4vw,30px);margin:8px 0 10px}
+.card p{margin:0 0 12px;opacity:.9;font-size:15px;line-height:1.5}
+.card .out{font-size:14px;opacity:1;border-left:2px solid rgba(255,255,255,.6);padding-left:10px}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}.card .chips span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.card .note{font-size:13px;opacity:.75}
+.card svg.art{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:800px){#work{height:auto!important}#work .stick{position:relative;height:auto;padding:90px 0}.track{flex-direction:column;width:auto;transform:none!important}.card{width:100%;min-height:0;padding-top:140px}}
+</style>
+<section id="work" class="scene">
+  <div class="stick">
+    <div class="wrap"><h2 class="big">Selected work.</h2><p style="color:var(--dim);margin:12px 0 0">Research, team builds and industry delivery. Keep scrolling and the projects slide past.</p></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
 
+<style>
+#journey{padding:clamp(90px,12vw,160px) 0}
+.tl{position:relative;margin-top:60px;padding-left:40px}
+.tl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl .ln{position:absolute;left:8px;top:0;width:2px;height:100%;background:var(--acc);transform-origin:top;transform:scaleY(0)}
+.ev{position:relative;padding-bottom:52px}
+.ev::before{content:"";position:absolute;left:-38px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.ev time{color:var(--acc);font-weight:500;font-size:15px}
+.ev h3{font-size:clamp(22px,2.6vw,30px);margin:6px 0 2px}
+.ev .org{color:var(--dim);margin:0 0 10px}
+.ev ul{margin:0;padding-left:18px;color:var(--dim);max-width:40em}.ev li{margin:3px 0}
+</style>
+<section id="journey">
+  <div class="wrap">
+    <h2 class="big fade">The journey so far.</h2>
+    <div class="tl" id="tl"><div class="ln" id="ln"></div></div>
+  </div>
+</section>
 
+<style>
+#credentials{background:var(--bg2);padding:clamp(90px,12vw,160px) 0}
+.cr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:56px}
+.cr h3{font-size:22px;margin-bottom:18px}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item b{display:block;font-weight:500}
+.item span{color:var(--dim);font-size:15px}
+@media(max-width:760px){.cr{grid-template-columns:1fr}}
+</style>
+<section id="credentials">
+  <div class="wrap">
+    <h2 class="big fade">Certified in the cloud. Invested in people.</h2>
+    <div class="cr">
+      <div class="fade"><h3>Certifications</h3><div id="certs"></div></div>
+      <div class="fade"><h3>Mentoring and community</h3><div id="community"></div></div>
+    </div>
+  </div>
+</section>
 
-<div class="project-stage"><article class="project-screen" id="e2crop"><div class="project-art project-art-greenhouse"><img alt="Illustrative tomato leaf image analysis inside a greenhouse" loading="eager" src="assets/greenhouse-visual.png"/></div><div class="section-wrap project-layout"><div class="project-copy"><div class="project-progress"><span class="project-counter">01 / 03</span></div><div aria-label="Project affiliations" class="affiliations"><img alt="Australian Research Council" src="assets/arc-logo.webp"/><img alt="RMIT University" src="assets/rmit-logo.webp"/><img alt="ARC Hub E2CROP" src="assets/e2crop-logo.webp"/></div><span class="project-tag">CURRENT PHD RESEARCH · FULLY FUNDED</span><h2>Can AI help us detect plant diseases earlier?</h2><p>Exploring how AI/ML and image analysis can help identify plant diseases and pests in real-world greenhouse environments.</p><button class="text-link detail-trigger" data-project="e2crop" type="button">Explore the research <span>↗</span></button></div></div></article><article class="project-screen" id="dialogue"><div class="project-art"><img alt="Illustrative AI assistant discussing product preferences and trade-offs" loading="eager" src="assets/dialogue-visual.png"/></div><div class="section-wrap project-layout"><div class="project-copy"><div class="project-progress"><span class="project-counter">02 / 03</span></div><span class="project-tag">MASTER'S RESEARCH · COMPLETED</span><h2>What if AI helped us choose, instead of choosing for us?</h2><p>An interactive AI assistant that understands your preferences, explains trade-offs between options and helps you make a decision that fits your needs.</p><button class="text-link detail-trigger" data-project="dialogue" type="button">Explore the research <span>↗</span></button></div></div></article><article class="project-screen" id="lawyer"><div class="project-art"><img alt="Illustrative rental-law chatbot interface and legal-document citation" loading="eager" src="assets/lawyer-visual.png"/></div><div class="section-wrap project-layout"><div class="project-copy"><div class="project-progress"><span class="project-counter">03 / 03</span></div><span class="project-tag">TEAM PROJECT · COMPLETED</span><h2>Understanding your rental rights shouldn't be complicated.</h2><p>A RAG-based chatbot my five-person team built to help international students navigate rental questions with answers grounded in cited Australian tenancy documents.</p><button class="text-link detail-trigger" data-project="lawyer" type="button">Explore the project <span>↗</span></button></div></div></article></div></section>
-<section aria-labelledby="thinking-title" class="thinking" id="thinking"><div class="thinking-art"><img alt="Aravind seated casually in a garden, with soft teal lighting" loading="lazy" src="assets/thinking-portrait.png"/></div><div class="section-wrap thinking-layout"><div class="thinking-copy"><span class="section-overline">HOW I THINK</span><h2 id="thinking-title">Understand first.<br/><em>Solve thoughtfully.</em></h2><p>When I face an unfamiliar problem, I spend time understanding it before rushing to a solution. I explore possible paths, revisit them through iteration, and look for a practical way forward.</p><div class="thinking-steps">Understand <span>·</span> Explore <span>·</span> Refine <span>·</span> Optimise</div><blockquote>Is there a better way to solve this than the approach I am currently considering?</blockquote></div></div></section>
-<section aria-labelledby="journey-title" class="journey" id="journey"><div class="section-wrap"><span class="section-overline">THE JOURNEY SO FAR</span><h2 id="journey-title">Experience shapes<br/><em>perspective.</em></h2><p class="journey-lead">From computing and systems to data science and research, my journey has been shaped by building, learning and supporting others along the way.</p><div class="journey-layout"><div class="award-photo"><img alt="Aravind with his RMIT certificate of recognition, Dean’s List 2025" loading="lazy" src="assets/award-visual.png"/><span>Dean's List Award 2025<br/><small>RMIT University</small></span></div><div class="journey-items"><p class="explore-hint">Click to explore each chapter</p><details><summary><span class="journey-icon">↗</span><span><strong>Experience</strong><small>Industry engineering and systems</small></span><span aria-hidden="true" class="accordion-indicator">+</span></summary><p>Edureka: Associate L1 (2019). Microland: Service Desk Executive (2020 to 2021). DXC Technology: VMware Engineer (2021 to 2024).</p></details><details><summary><span class="journey-icon">✦</span><span><strong>Education</strong><small>Computer science to doctoral research</small></span><span aria-hidden="true" class="accordion-indicator">+</span></summary><p>Bachelor of Computer Science, SEA College of Engineering and Technology, affiliated with Visvesvaraya Technological University (2015 to 2019). Master of Data Science, RMIT (2026). PhD Researcher, RMIT (2026 to present). Dean's List Award 2025.</p></details><details><summary><span class="journey-icon">♡</span><span><strong>Supporting others</strong><small>Mentoring and community</small></span><span aria-hidden="true" class="accordion-indicator">+</span></summary><p>Peer mentoring in analytics, data science, programming and visualisation, mentoring neurodivergent students, and participation in RMIT Kirrip volunteering.</p></details></div></div></div></section>
-<section class="contact" id="contact"><div class="contact-glow"></div><div class="section-wrap contact-inner"><span class="section-overline">LET'S CONNECT</span><h2>Good ideas start<br/>with a <em>conversation.</em></h2><p>Whether it's research, an interesting problem or an opportunity to collaborate, I'm always happy to connect.</p><div class="contact-links"><a href="https://github.com/Aravind-N-Ramesh" rel="noopener noreferrer" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/aravind-nramesh" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="mailto:Aravindnr731@gmail.com">Email ↗</a></div><small class="footer-note">© <span id="year"></span> Aravind N R</small></div></section>
-</main>
-<dialog aria-labelledby="dialog-title" class="project-dialog" id="project-dialog"><button aria-label="Close project details" class="dialog-close" type="button">×</button><span class="micro-label">PROJECT DETAILS</span><h2 id="dialog-title"></h2><p id="dialog-copy"></p><p class="dialog-note">Full demo, supporting materials and repository links will be added after the final design review.</p></dialog>
-<script src="script.js?v=2.9.1"></script>
+<style>
+#contact{text-align:center;padding:clamp(110px,16vw,200px) 0}
+#contact h2{font-size:clamp(44px,7vw,96px);font-weight:800}
+#contact p{color:var(--dim);font-size:20px;margin:20px auto 34px;max-width:30em}
+#contact .cta{justify-content:center}
+footer{padding:28px 0;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <h2 class="fade">Let's talk.</h2>
+    <p class="fade">Open to research collaborations, industry partnerships and conversations about human-centred AI.</p>
+    <div class="cta fade"><a class="btn p" href="mailto:aravindnr731@gmail.com">aravindnr731@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/aravind-nramesh" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Aravind-N-Ramesh" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Aravind N Ramesh · Melbourne</span></div></footer>
+
+<script>
+{
+const projects=[
+ {k:"PhD research · 2026 – present",t:"E2CROP: catching plant disease early",d:"Computer vision that identifies plant diseases and pests earlier, built to work in real greenhouses, not just the lab. Part of the ARC Hub E2CROP at RMIT.",o:"In progress: early experiments guide model attention using explanations from plant experts.",c:["PyTorch","Computer vision","CNNs","Image processing"],n:"Code coming soon",a:["#0f3d24","#2f9e5b"]},
+ {k:"Master's thesis · 2025 – 2026",t:"From Dialogue to Decision",d:"A conversational assistant that learns what matters to you, then helps you explore the trade-offs between options instead of quietly choosing for you.",o:"Evaluated in a user study on decision confidence, effort and time. Thesis graded 76/100.",c:["LLMs","NLP","NSGA-II","Pareto optimisation"],n:"Code coming soon",a:["#102a5c","#2b7bd6"]},
+ {k:"Team lead · five-person team",t:"Better Call Lawyer Bot",d:"Plain-English answers about Victorian rental law for international students, grounded in real tenancy documents.",o:"Working prototype that answers everyday questions and cites its sources.",c:["Python","LLMs","RAG","Document retrieval"],n:"Code coming soon",a:["#5c2a0c","#d98a1c"]},
+ {k:"DXC Technology · 2021 – 2024",t:"1,000+ hidden VMs, found and fixed",d:"Led a four-person team to identify, investigate and remediate undocumented virtual machines in an environment of more than 65,000.",o:"Clearer visibility and control across the whole estate.",c:["VMware vSphere","vCenter","Windows Server"],n:"Industry project",a:["#082a30","#14808a"]},
+ {k:"DXC Technology · 2021 – 2024",t:"850+ live migrations",d:"Moved running workloads with VMware vMotion and supported capacity planning and resource optimisation across hybrid cloud.",o:"Infrastructure kept running smoothly through continuous change.",c:["vMotion","Capacity planning","Azure","Google Cloud"],n:"Industry project",a:["#15191f","#4b5563"]}
+];
+const events=[
+ {y:"Sep 2026 – present",t:"PhD Researcher",o:"RMIT University · ARC Hub E2CROP",b:["Fully funded doctoral research in AI/ML and image analysis.","Investigating computer vision for early detection of plant diseases and pests."]},
+ {y:"Completed 2026",t:"Master of Data Science",o:"RMIT University, Melbourne",b:["GPA 3.6 / 4.0 and Dean's List Award 2025.","Thesis on human-in-the-loop AI and multi-objective decision support."]},
+ {y:"Sep 2021 – Jul 2024",t:"VMware Engineer",o:"DXC Technology, Bengaluru",b:["Supported enterprise infrastructure of more than 65,000 virtual machines.","Led a four-member team to remediate 1,000+ undocumented VMs.","Performed 850+ vMotion migrations; contributed to capacity planning and hybrid-cloud operations."]},
+ {y:"Aug 2020 – Sep 2021",t:"Service Desk Executive",o:"Microland, India",b:["Resolved 20–30 service requests a day at an 80–86% first-contact resolution rate.","Supported an iManage rollout to more than 8,000 users, using ServiceNow and ITIL processes."]},
+ {y:"Aug – Dec 2019",t:"Associate L1",o:"Edureka, India",b:["Supported reporting, operations and data analysis; built Excel dashboards to monitor operations."]},
+ {y:"2015 – 2019",t:"Bachelor of Computer Science",o:"SEA College of Engineering and Technology (VTU), India",b:[]}
+];
+const certs=[
+ ["Azure Solutions Architect Expert","Microsoft Certified · AZ-305"],
+ ["Azure Fundamentals","Microsoft Certified · AZ-900"],
+ ["Associate Cloud Engineer","Google Cloud"],
+ ["ITIL 4 Foundation","IT service management"]
+];
+const community=[
+ ["Peer Mentor","RMIT University · Applied Analytics, Practical Data Science with Python, Advanced Programming, Data Visualisation and Case Studies"],
+ ["Neurodivergent Student Peer Mentor","RMIT University · inclusive learning, accessible education and students' experiences with generative AI"],
+ ["Kirrip Volunteer","RMIT University · student engagement, community activities and events"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const track=document.getElementById('track');
+track.innerHTML=projects.map((p,i)=>`<article class="card" style="background:linear-gradient(150deg,${p.a[0]},${p.a[1]})">
+ <svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="${300-i*30}" cy="${120+i*12}" r="${110+i*8}" fill="#fff" opacity=".10"/><circle cx="${110+i*25}" cy="${200-i*10}" r="70" fill="#fff" opacity=".07"/></svg>
+ <small>${esc(p.k)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="out">${esc(p.o)}</p>
+ <div class="chips">${p.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div>
+ <span class="note">${esc(p.n)}</span></article>`).join('');
+const tl=document.getElementById('tl');
+tl.insertAdjacentHTML('beforeend',events.map(e=>`<div class="ev fade"><time>${esc(e.y)}</time><h3>${esc(e.t)}</h3><p class="org">${esc(e.o)}</p>${e.b.length?`<ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join(''));
+const list=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<div class="item"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+list('certs',certs);list('community',community);
+
+const rv=document.getElementById('reveal');
+rv.innerHTML=rv.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');
+const spans=[...rv.children];
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+function count(b){const n=+b.dataset.n,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('en-AU');if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide=()=>innerWidth>800;
+const clamp=v=>Math.max(0,Math.min(1,v));
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight||1))};
+const $=id=>document.getElementById(id);
+const hero=$('top'),heroText=$('heroText'),after=$('after'),photo=$('photo'),casual=$('casual');
+const about=$('about'),appr=$('approach'),work=$('work'),ln=$('ln'),bar=$('bar');
+const steps=[...document.querySelectorAll('.step')],dots=[...document.querySelectorAll('#dots i')];
+
+function size(){work.style.height=wide()&&!reduce?(track.scrollWidth-innerWidth+innerHeight+200)+'px':'auto'}
+function frame(){
+  const doc=document.documentElement;bar.style.transform=`scaleX(${clamp(scrollY/(doc.scrollHeight-innerHeight))})`;
+  if(reduce){spans.forEach(s=>s.style.opacity=1);casual.style.opacity=1;casual.style.transform='none';ln.style.transform='scaleY(1)';return}
+  if(wide()){
+    const p=prog(hero);
+    heroText.style.transform=`translateY(${-p*120}px)`;heroText.style.opacity=1-p*1.8;
+    photo.style.transform=`translateX(${-p*22}vw) scale(${1+p*0.18})`;
+    after.style.opacity=clamp((p-.55)*3);
+    track.style.transform=`translateX(${-prog(work)*(track.scrollWidth-innerWidth)}px)`;
+    const i=Math.min(2,Math.floor(prog(appr)*3));
+    steps.forEach((s,j)=>s.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+    const c=clamp(prog(about)*2.2);casual.style.opacity=c;casual.style.transform=`translateY(${(1-c)*60}px) scale(${.94+c*.06})`;
+  }else{heroText.style.cssText='';photo.style.transform='';casual.style.opacity=1;casual.style.transform='none'}
+  const pr=wide()?prog(about)*1.15*spans.length:spans.length;spans.forEach((s,j)=>s.style.opacity=j<pr?1:.15);
+  const r=tl.getBoundingClientRect();ln.style.transform=`scaleY(${clamp((innerHeight*.7-r.top)/r.height)})`;
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
+addEventListener('resize',()=>{size();frame()});
+addEventListener('load',()=>{size();frame()});
+size();frame();
+}
+</script>
 </body>
 </html>
